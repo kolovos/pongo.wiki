@@ -1,9 +1,9 @@
-This tutorial assumes that you have MongoDB up and running, you've downloaded a copy of Pongo, you know how to run Java JAR files from the command line, and you're working in Eclipse.
+This tutorial assumes that you have [MongoDB](https://www.mongodb.com/) up and running, you've [[downloaded a copy of Pongo|How To Use]], you know how to run Java JAR files from the command line, and you're working in Eclipse.
 
-* Create an Eclipse Java project called com.googlecode.pongo.examples.miniblog
-* Create a folder called lib into it and place there a copy of pongo-and-dependencies.jar
-* Right-click pongo-runtime-and-dependencies.jar and select Build path->Add to Build Path
-* Create a package called com.googlecode.pongo.examples.miniblog.model
+* Create an Eclipse Java project called `com.googlecode.pongo.examples.miniblog`
+* Create a folder called lib into it and place there a copy of `pongo-and-dependencies.jar`
+* Right-click `pongo-runtime-and-dependencies.jar` and select `Build path->Add to Build Path`
+* Create a package called `com.googlecode.pongo.examples.miniblog.model`
 * Inside the package create a file called miniblog.emf and copy-paste the following code into it
 
 ```java
@@ -35,9 +35,9 @@ class Author {
 } 
 ``` 
 
-* Run the Pongo generator from the command line as follows: java -jar pongo.jar miniblog.emf (you will need to specify the full path of miniblog.emf here) 
-* Right-click your Java project in Eclipse and select Refresh. If everything has gone well, you should see a bunch of Java classes next to miniblog.emf 
-* Create a new class called App under the com.googlecode.pongo.examples.miniblog package 
+* Run the Pongo generator from the command line as follows: `java -jar pongo.jar miniblog.emf` (you will need to specify the full path of miniblog.emf here) 
+* Right-click your Java project in Eclipse and select `Refresh`. If everything has gone well, you should see a bunch of Java classes next to `miniblog.emf` 
+* Create a new class called App under the `com.googlecode.pongo.examples.miniblog` package 
 * Copy and paste the following code into your App class
 
 ```java
