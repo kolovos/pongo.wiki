@@ -1,4 +1,4 @@
-  * Download the latest version from the [Downloads page](http://code.google.com/p/pongo/downloads/list)
+  * Download the latest version from the [Releases page](https://github.com/kolovos/pongo/releases)
   * Extract the zip file you downloaded. Inside it you will find 3 jars:
     * `pongo.jar`
     * `pongo-runtime.jar`
