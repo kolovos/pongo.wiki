@@ -50,54 +50,54 @@ import com.googlecode.pongo.examples.miniblog.model.;
 
 public class App {
 
-public static void main(String[] args) throws Exception {
-    App app = new App();
-    app.writeStuff();
-    app.readStuff();
-}
+	public static void main(String[] args) throws Exception {
+	    App app = new App();
+	    app.writeStuff();
+	    app.readStuff();
+	}
 
-public void writeStuff() throws Exception {
-    Mongo mongo = new Mongo();
-    mongo.dropDatabase("blog");
-    Blog blog = new Blog(mongo.getDB("blog"));
+	public void writeStuff() throws Exception {
+	    Mongo mongo = new Mongo();
+	    mongo.dropDatabase("blog");
+	    Blog blog = new Blog(mongo.getDB("blog"));
 
-    Post post = new Post();
-    post.setTitle("A post");
+	    Post post = new Post();
+	    post.setTitle("A post");
 
-    Author author = new Author();
-    author.setName("Joe Doe");
-    blog.getAuthors().add(author);
-    post.setAuthor(author);
+	    Author author = new Author();
+	    author.setName("Joe Doe");
+	    blog.getAuthors().add(author);
+	    post.setAuthor(author);
 
-    Comment comment = new Comment();
-    comment.setText("A comment");
-    post.getComments().add(comment);
+	    Comment comment = new Comment();
+	    comment.setText("A comment");
+	    post.getComments().add(comment);
 
-    Comment reply = new Comment();
-    reply.setText("A reply");
-    comment.getReplies().add(reply);
+	    Comment reply = new Comment();
+	    reply.setText("A reply");
+	    comment.getReplies().add(reply);
 
-    blog.getPosts().add(post);
+	    blog.getPosts().add(post);
 
-    // Syncs with the underlying database
-    blog.sync(true);        
-}
+	    // Syncs with the underlying database
+	    blog.sync(true);        
+	}
 
-public void readStuff() throws Exception {
+	public void readStuff() throws Exception {
 
-    Mongo mongo = new Mongo();
-    Blog blog = new Blog(mongo.getDB("blog"));
+	    Mongo mongo = new Mongo();
+	    Blog blog = new Blog(mongo.getDB("blog"));
 
-    System.out.println(blog.getPosts().size());
+	    System.out.println(blog.getPosts().size());
 
-    for (Post post : blog.getPosts()) {
-        System.out.println(post.getTitle() + " - " + post.getAuthor().getName());
-        System.out.println(post.getComments().size() + " comment(s)");
-    }
+	    for (Post post : blog.getPosts()) {
+	        System.out.println(post.getTitle() + " - " + post.getAuthor().getName());
+	        System.out.println(post.getComments().size() + " comment(s)");
+	    }
 
-    // Generated from the @searchable title attribute of Post
-    System.out.println(blog.getPosts().findOneByTitle("A post").getAuthor().getName());
-}
+	    // Generated from the @searchable title attribute of Post
+	    System.out.println(blog.getPosts().findOneByTitle("A post").getAuthor().getName());
+	}
 } 
 ```
 
